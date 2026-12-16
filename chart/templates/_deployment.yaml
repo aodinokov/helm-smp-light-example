@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  replicas: 1
+  template:
+    spec:
+      nodeSelector:
+        role: app
+      containers:
+        - name: app
+          image: example/app:1.0
+          env:
+            - name: MODE
+              value: prod
+          resources:
+            requests:
+              cpu: 100m
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          volumeMounts:
+            - name: cache
+              mountPath: /cache
+      volumes:
+        - name: cache
+          emptyDir: {}

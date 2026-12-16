@@ -1,0 +1,9 @@
+entrypoint:
+  extra: |
+    ---
+    apiVersion: v1
+    kind: ConfigMap
+    metadata:
+      name: {{ .Release.Name }}-extra
+    data:
+      region: eu-west

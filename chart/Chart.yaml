@@ -1,0 +1,4 @@
+apiVersion: v2
+name: mychart
+description: A chart whose manifests can be patched from the values
+version: 0.1.0

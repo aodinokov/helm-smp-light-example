@@ -1,0 +1,12 @@
+manifests:
+  deployment:
+    patch: |
+      spec:
+        template:
+          spec:
+            containers:
+              - name: app
+                resources:
+                  $patch: replace
+                  limits:
+                    memory: 1Gi

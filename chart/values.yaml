@@ -1,0 +1,13 @@
+manifests: {}
+smp:
+  patch_schema: ""
+entrypoint:
+  default: |
+    ---
+    {{ tuple . "configmap" "_configmap.yaml" | include "mychart.manifest" }}
+    ---
+    {{ tuple . "deployment" "_deployment.yaml" | include "mychart.manifest" }}
+    ---
+    {{ tuple . "service" "_service.yaml" | include "mychart.manifest" }}
+    ---
+    {{ tuple . "servicemonitor" "_servicemonitor.yaml" | include "mychart.manifest" }}

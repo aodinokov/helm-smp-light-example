@@ -1,0 +1,11 @@
+smp:
+  patch_schema: |
+    {{- $_ := set . "monitoring.coreos.com/v1/ServiceMonitor"
+          (dict "spec.endpoints" (dict "strategy" "merge" "key" "port")) -}}
+manifests:
+  servicemonitor:
+    patch: |
+      spec:
+        endpoints:
+          - port: metrics
+            interval: 10s

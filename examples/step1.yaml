@@ -1,0 +1,13 @@
+manifests:
+  service: false
+  deployment:
+    patch: |
+      spec:
+        template:
+          spec:
+            containers:
+              - name: app
+                env:
+                  - name: LOG_LEVEL
+                    value: {{ .Values.logLevel | quote }}
+logLevel: debug
